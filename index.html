@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Software Education in Nikol, Ahmedabad: practical, career-focused computer courses since 2000.">
+  <title>Software Education | Computer Classes in Ahmedabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --navy: #17243b;
+      --blue: #315eea;
+      --blue-dark: #2349c4;
+      --blue-soft: #eef2ff;
+      --accent-light: #b7c8ff;
+      --paper: #f6f8fc;
+      --ink: #202b3d;
+      --muted: #667085;
+      --bs-primary: #315eea;
+      --bs-primary-rgb: 49, 94, 234;
+      --bs-warning: #b7c8ff;
+      --bs-warning-rgb: 183, 200, 255;
+      --bs-link-color: #315eea;
+      --bs-link-color-rgb: 49, 94, 234;
+      --bs-link-hover-color: #2349c4;
+      --bs-link-hover-color-rgb: 35, 73, 196;
+    }
+
+    body { color: var(--ink); background: #fff; font-family: "DM Sans", sans-serif; }
+    h1, h2, h3, .navbar-brand { font-family: "Manrope", sans-serif; }
+    a { text-underline-offset: 3px; }
+
+    .topbar { color: #e5eaf4; background: var(--navy); border-bottom: 2px solid var(--blue); font-size: .875rem; }
+    .topbar a:hover { color: var(--accent-light) !important; }
+    .navbar { min-height: 82px; background: rgba(255,255,255,.97); border-bottom: 1px solid #e8edf5; box-shadow: 0 8px 32px rgba(23, 36, 59, .06); backdrop-filter: blur(14px); }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 11px; color: var(--navy); text-decoration: none; }
+    .brand-symbol { flex: 0 0 44px; width: 44px; height: 44px; filter: drop-shadow(0 5px 8px rgba(49, 94, 234, .18)); }
+    .brand-name { display: grid; line-height: 1.02; }
+    .brand-name strong { font-family: "Manrope", sans-serif; font-size: 1rem; letter-spacing: -.04em; }
+    .brand-name small { margin-top: 4px; color: var(--blue); font-size: .62rem; font-weight: 800; letter-spacing: .16em; }
+    .nav-link {
+      position: relative;
+      margin: 0 3px;
+      padding: 10px 15px !important;
+      color: #526078;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--blue-dark);
+      background: #f4f6fc;
+      transform: translateY(-1px);
+    }
+    .navbar .nav-link::after { position: absolute; right: 15px; bottom: 4px; left: 15px; height: 3px; background: var(--blue); border-radius: 999px; content: ""; transform: scaleX(0); transition: transform .18s ease; }
+    .navbar .nav-link:hover::after,
+    .navbar .nav-link.active::after { transform: scaleX(1); }
+    .navbar .nav-link.active {
+      color: var(--blue-dark);
+      background: transparent;
+      box-shadow: none;
+    }
+    .btn { transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: var(--blue-dark); --bs-btn-hover-border-color: var(--blue-dark); --bs-btn-focus-shadow-rgb: 49, 94, 234; }
+    .btn-warning { --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: var(--blue-dark); --bs-btn-hover-border-color: var(--blue-dark); --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
+    .btn-outline-primary { --bs-btn-color: var(--blue); --bs-btn-border-color: #c8d3f4; --bs-btn-hover-bg: var(--blue); --bs-btn-hover-border-color: var(--blue); --bs-btn-active-bg: var(--blue); --bs-btn-active-border-color: var(--blue); --bs-btn-active-color: #fff; }
+    .course-filters { gap: 8px; }
+    .course-filters .course-filter {
+      padding: 9px 16px;
+      color: var(--blue);
+      background: #fff;
+      border-color: #c8d3f4;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .course-filters .course-filter:hover {
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border-color: #aebff1;
+    }
+    .course-filters .course-filter.active,
+    .course-filters .course-filter.active:hover {
+      color: #fff;
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 5px 14px rgba(49, 94, 234, .2);
+    }
+    :focus-visible { outline: 3px solid rgba(49, 94, 234, .32); outline-offset: 3px; }
+
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: page-in .25s ease both; }
+    @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background: linear-gradient(110deg, rgba(23, 36, 59, .97), rgba(49, 94, 234, .72) 54%, rgba(49, 94, 234, .18)), url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=88") center/cover;
+    }
+    .hero::after { position: absolute; z-index: 0; top: 12%; right: 8%; width: clamp(190px, 23vw, 320px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; box-shadow: 0 0 0 24px rgba(49,94,234,.18), 0 0 0 62px rgba(255,255,255,.06); content: ""; pointer-events: none; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-content { max-width: 700px; padding: 82px 0; }
+    .hero h1 { margin: 18px 0; font-size: clamp(2.7rem, 6vw, 5.1rem); line-height: 1.03; letter-spacing: -.055em; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .hero .eyebrow { color: var(--accent-light); }
+    .hero .eyebrow::before { display: inline-block; width: 34px; height: 2px; margin: 0 10px 4px 0; background: var(--accent-light); content: ""; }
+
+    .stat-strip { position: relative; z-index: 1; margin-top: -48px; }
+    .stat-box { min-height: 108px; display: flex; align-items: center; gap: 15px; padding: 20px; background: #fff; border: 1px solid #e6eaf2; border-radius: 18px; box-shadow: 0 16px 40px rgba(23, 36, 59, .08); transition: transform .2s ease, box-shadow .2s ease; }
+    .stat-box:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(23, 36, 59, .13); }
+    .stat-box i, .course-icon, .info-icon { display: grid; flex: 0 0 52px; width: 52px; height: 52px; place-items: center; color: #fff; background: var(--blue); border-radius: 16px; font-size: 1.3rem; }
+    .stat-box strong { display: block; font-family: "Manrope", sans-serif; font-size: 1.55rem; line-height: 1.2; }
+
+    .section-space { padding: 88px 0; }
+    .soft-section { background: var(--paper); }
+    .section-title { margin: 12px auto 38px; font-size: clamp(2rem, 4vw, 3.15rem); letter-spacing: -.04em; }
+    .google-rating-card { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border: 1px solid #e6eaf2; border-radius: 16px; }
+    .google-rating-score { color: var(--navy); font-family: "Manrope", sans-serif; font-size: 2.2rem; font-weight: 800; line-height: 1; }
+    .google-rating-details { display: grid; gap: 5px; }
+    .google-rating-stars, .review-stars { color: var(--blue); letter-spacing: .08em; }
+    .review-card { height: 100%; display: flex; flex-direction: column; padding: 26px; background: #fff; border: 1px solid #e6eaf2; border-radius: 18px; box-shadow: 0 12px 36px rgba(23,36,59,.07); transition: transform .22s ease, box-shadow .22s ease; }
+    .review-card:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(35,73,196,.13); }
+    .review-quote { flex: 1; margin: 18px 0 24px; color: var(--ink); font-size: 1.04rem; line-height: 1.7; }
+    .review-attribution { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #edf0f5; }
+    .review-attribution strong { color: var(--navy); }
+    .review-source { color: var(--blue); font-size: .85rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .review-source:hover { color: var(--blue-dark); text-decoration: underline; }
+    .course-card, .info-card, .faculty-card { height: 100%; background: #fff; border: 1px solid #e6eaf2; border-radius: 20px; box-shadow: 0 12px 36px rgba(23, 36, 59, .07); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .course-card { overflow: hidden; }
+    .course-card:hover, .info-card:hover, .faculty-card:hover { transform: translateY(-7px); border-color: #c8d3f4; box-shadow: 0 20px 44px rgba(35, 73, 196, .13); }
+    .course-photo-wrap { height: 160px; overflow: hidden; background: #edf1f8; }
+    .course-photo { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .course-card:hover .course-photo { transform: scale(1.06); }
+    .course-card-body { padding: 23px; }
+    .course-open { display: block; width: 100%; height: 100%; padding: 0; color: inherit; text-align: left; background: transparent; border: 0; }
+    .course-card:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(49, 94, 234, .14); }
+    .course-duration { color: var(--blue-dark); font-size: .82rem; font-weight: 700; }
+    .course-detail-panel { padding: clamp(22px, 4vw, 46px); background: #fff; border: 1px solid #e6eaf2; border-radius: 24px; box-shadow: 0 18px 48px rgba(23, 36, 59, .09); }
+    .course-detail-image { width: 100%; max-height: 460px; min-height: 280px; object-fit: cover; border-radius: 18px; }
+    .course-detail-list { padding-left: 1.15rem; color: var(--muted); }
+    .course-detail-list li { margin: .55rem 0; }
+    .course-icon { color: var(--blue); background: var(--blue-soft); transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+    .course-card:hover .course-icon { color: #fff; background: var(--blue); transform: rotate(-6deg) scale(1.06); }
+    .course-card .badge { color: var(--blue-dark); background: var(--blue-soft); }
+    .feature-image { width: 100%; min-height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 16px 16px 0 var(--blue-soft); }
+    .about-gallery { overflow: hidden; border-radius: 24px; box-shadow: 16px 16px 0 var(--blue-soft); }
+    .about-gallery-image { width: 100%; height: 480px; object-fit: cover; object-position: center 35%; }
+    .about-gallery .carousel-indicators { margin-bottom: 1rem; }
+    .about-gallery .carousel-indicators [data-bs-target] { width: 9px; height: 9px; margin: 0 5px; border: 0; border-radius: 50%; background-color: #fff; opacity: .72; }
+    .about-gallery .carousel-indicators .active { opacity: 1; }
+    .about-gallery .carousel-control-prev,
+    .about-gallery .carousel-control-next { width: 18%; }
+    .about-gallery .carousel-control-prev-icon,
+    .about-gallery .carousel-control-next-icon { width: 2.5rem; height: 2.5rem; background-color: rgba(23,36,59,.72); background-size: 50%; border-radius: 50%; }
+    .page-banner { min-height: 285px; display: flex; align-items: end; color: #fff; background: linear-gradient(110deg, rgba(23,36,59,.96), rgba(49,94,234,.62)), url("https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1800&q=85") center 55%/cover; }
+    .page-banner-content { padding: 68px 12px; }
+    .check-list { padding: 0; list-style: none; }
+    .check-list li { display: flex; gap: 11px; margin: 13px 0; }
+    .check-list i { color: var(--blue); }
+    .value-card { height: 100%; padding: 26px; background: #fff; border-left: 4px solid var(--blue); border-radius: 16px; box-shadow: 0 10px 28px rgba(23,36,59,.07); transition: transform .2s ease, box-shadow .2s ease; }
+    .value-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(35,73,196,.11); }
+    .faculty-card { overflow: hidden; text-align: center; }
+    .faculty-image { width: 100%; height: 255px; object-fit: cover; background: #edf1f8; transition: transform .35s ease; }
+    .faculty-card:hover .faculty-image { transform: scale(1.04); }
+    .faculty-copy { padding: 20px; }
+    .info-card { padding: 25px; }
+    .info-icon { margin-bottom: 16px; }
+    .value-card summary { display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; }
+    .value-card summary::-webkit-details-marker { display: none; }
+    .value-card summary h3 { flex: 1; margin: 0; }
+    .value-card summary .bi-chevron-down { color: var(--blue); transition: transform .2s ease; }
+    .value-card[open] summary .bi-chevron-down { transform: rotate(180deg); }
+    .value-card-detail { padding-top: 16px; margin-top: 16px; border-top: 1px solid #e6eaf2; }
+    .counter { display: inline-block; min-width: 2ch; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .contact-form { padding: 32px; background: linear-gradient(140deg, #eef2ff, #fff 72%); border: 1px solid #dce5fc; border-top: 5px solid var(--blue); border-radius: 18px; box-shadow: 0 18px 48px rgba(49,94,234,.12); }
+    .contact-form .eyebrow { color: var(--blue-dark); }
+    .contact-form .form-label { color: var(--navy); font-weight: 600; }
+    .contact-form .form-control,
+    .contact-form .form-select { background-color: rgba(255,255,255,.92); }
+    .contact-form .form-control:focus,
+    .contact-form .form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 .22rem rgba(49,94,234,.14); }
+    .form-control, .form-select { min-height: 50px; border-color: #dfe4ea; border-radius: 9px; }
+    textarea.form-control { min-height: 125px; }
+    .map-frame { width: 100%; height: 480px; border: 0; border-radius: 16px; }
+    footer { position: relative; overflow: hidden; color: #dbe3f1; background: linear-gradient(135deg, #142039, #20345a); border-top: 4px solid var(--blue); }
+    footer::before { position: absolute; top: -135px; right: 6%; width: 270px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; box-shadow: 0 0 0 26px rgba(49,94,234,.12); content: ""; pointer-events: none; }
+    footer .container { position: relative; z-index: 1; }
+    footer .brand-name small { color: var(--accent-light); }
+    footer .btn-outline-light:hover { color: #fff; background: var(--blue); border-color: var(--blue); }
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1040;
+      display: grid;
+      width: 50px;
+      height: 50px;
+      place-items: center;
+      color: #fff;
+      background: var(--blue);
+      border: 0;
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(35, 73, 196, .24);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity .2s ease, transform .2s ease, background-color .2s ease;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { color: #fff; background: var(--blue-dark); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 991.98px) {
+      .hero { min-height: 520px; }
+      .hero::after { right: 3%; }
+      .stat-strip { margin-top: 20px; }
+      .navbar-nav { align-items: stretch !important; padding: 12px 0; }
+      .nav-link { display: inline-block; width: fit-content; }
+    }
+    @media (max-width: 575.98px) {
+      .hero { min-height: 500px; }
+      .contact-form { padding: 22px; }
+      .map-frame { height: 360px; }
+      .about-gallery-image { height: 420px; }
+      .section-space { padding: 65px 0; }
+    }
+    @media (max-width: 767.98px) {
+      .hero::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar py-2">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-geo-alt me-1"></i> Nikol, Ahmedabad, Gujarat</span>
+      <div class="d-flex gap-3">
+        <a class="text-reset text-decoration-none" href="tel:+919824615728"><i class="bi bi-telephone me-1"></i> +91 98246 15728</a>
+        <a class="text-reset text-decoration-none d-none d-sm-inline" href="mailto:info@softwareeducation.org"><i class="bi bi-envelope me-1"></i> info@softwareeducation.org</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand brand-lockup" href="#home" data-page="home" aria-label="Software Education home">
+        <svg class="brand-symbol" viewBox="0 0 48 48" role="img" aria-label="Software Education symbol">
+          <defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315eea"/><stop offset="1" stop-color="#2349c4"/></linearGradient></defs>
+          <rect x="1" y="1" width="46" height="46" rx="15" fill="url(#brandGradient)"/>
+          <path d="M10.5 15.5c4.7-2 9.2-1.4 13.5 1.8v16c-4.3-3.2-8.8-3.8-13.5-1.8zm27 0c-4.7-2-9.2-1.4-13.5 1.8v16c4.3-3.2 8.8-3.8 13.5-1.8z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <path d="M15 22h4m-4 5h4m10-5h4m-4 5h4" fill="none" stroke="#b7c8ff" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+        <span class="brand-name"><strong>Software</strong><small>EDUCATION</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home" data-page="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses" data-page="courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about" data-page="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faculty" data-page="faculty">Faculty</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" data-page="contact">Contact Us</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-warning rounded-pill px-4 fw-bold" href="#contact" data-page="contact">Enquire Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-section active" id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="container"><div class="hero-content">
+          <span class="eyebrow">Practical education since 2000</span>
+          <h1 id="home-title">Build skills that shape your future.</h1>
+          <p class="lead text-white-50 mb-4">Career-focused computer education for students, beginners, and job seekers in Ahmedabad.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-warning btn-lg rounded-pill px-4 fw-bold" href="#courses" data-page="courses">Explore Courses</a>
+            <a class="btn btn-outline-light btn-lg rounded-pill px-4 fw-bold" href="#contact" data-page="contact">Talk to an Advisor</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="stat-strip"><div class="container"><div class="row g-3">
+        <div class="col-md-4"><div class="stat-box"><i class="bi bi-person-workspace"></i><div><strong><span class="counter" data-count="20" data-final="20+">20+</span></strong><span class="text-secondary">Expert Faculties</span></div></div></div>
+        <div class="col-md-4"><div class="stat-box"><i class="bi bi-book"></i><div><strong><span class="counter" data-count="30" data-final="30+">30+</span></strong><span class="text-secondary">Career Courses</span></div></div></div>
+        <div class="col-md-4"><div class="stat-box"><i class="bi bi-mortarboard"></i><div><strong><span class="counter" data-count="20000" data-final="20,000+">20,000+</span></strong><span class="text-secondary">Students Trained</span></div></div></div>
+      </div></div></div>
+      <div class="section-space pb-0"><div class="container"><div class="row align-items-center g-5">
+        <div class="col-lg-6"><img class="feature-image" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85" alt="Students learning together in a classroom" loading="lazy"></div>
+        <div class="col-lg-6"><span class="eyebrow">Why choose us</span><h2 class="display-5 fw-bold mt-3 mb-4">Practical learning. Real career confidence.</h2><p class="lead text-secondary">We turn technology concepts into job-ready skills through guided practice, modern classrooms, and personal attention.</p>
+          <ul class="check-list mt-4">
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>Expert instructors</strong> with industry knowledge</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>Ample practice</strong> after every concept</span></li>
+            <li><i class="bi bi-check-circle-fill"></i><span><strong>Course certificates</strong> on completion</span></li>
+          </ul>
+          <a class="btn btn-primary rounded-pill px-4 mt-2" href="#about" data-page="about">Discover our story <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div></div></div>
+      <div class="section-space"><div class="container">
+        <div class="text-center"><span class="eyebrow">Popular learning paths</span><h2 class="section-title">Courses for every career goal</h2></div>
+        <div class="row g-4" id="homeCourseGrid"></div>
+      </div></div>
+      <div class="section-space soft-section"><div class="container">
+        <div class="row align-items-center g-4 mb-5">
+          <div class="col-lg-7"><span class="eyebrow">Google reviews</span><h2 class="display-5 fw-bold mt-3 mb-2">Learners share their experience.</h2><p class="text-secondary mb-0">Feedback shared by students on Google.</p></div>
+          <div class="col-lg-5">
+            <div class="google-rating-card" role="group" aria-label="Rated 4.7 out of 5 based on 1,873 Google reviews">
+              <strong class="google-rating-score">4.7</strong>
+              <div class="google-rating-details"><span class="google-rating-stars" aria-hidden="true"><i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-half"></i></span><span class="small text-secondary">From 1,873 Google reviews</span></div>
+            </div>
+            <a class="btn btn-outline-primary rounded-pill px-4 mt-3" href="https://www.google.com/maps/search/?api=1&amp;query=Software%20Education%2C%20Nikol%2C%20Ahmedabad" target="_blank" rel="noopener noreferrer">Read all Google reviews <i class="bi bi-arrow-up-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4"><article class="review-card">
+            <div class="review-stars" role="img" aria-label="4 out of 5 stars"><i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star" aria-hidden="true"></i></div>
+            <blockquote class="review-quote">It give a best knowledge of computer skills and spoken english.</blockquote>
+            <div class="review-attribution"><strong>Ayushi C.</strong><a class="review-source" href="https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s106729182098092241184!2s0x395e86e30885ad69:0xf130ddb6cf4a6f5b?ved=1t:31295&amp;ictx=111" target="_blank" rel="noopener noreferrer">Google review <i class="bi bi-arrow-up-right"></i></a></div>
+          </article></div>
+          <div class="col-md-4"><article class="review-card">
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars"><i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i></div>
+            <blockquote class="review-quote">Good quality, Good communication and Good staff.</blockquote>
+            <div class="review-attribution"><strong>Payal L.</strong><a class="review-source" href="https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s115761558892100408777!2s0x395e86e30885ad69:0xf130ddb6cf4a6f5b?ved=1t:31295&amp;ictx=111" target="_blank" rel="noopener noreferrer">Google review <i class="bi bi-arrow-up-right"></i></a></div>
+          </article></div>
+          <div class="col-md-4"><article class="review-card">
+            <div class="review-stars" role="img" aria-label="5 out of 5 stars"><i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i> <i class="bi bi-star-fill" aria-hidden="true"></i></div>
+            <blockquote class="review-quote">The atmosphere of the classes is very nice teacher's behaviour is also good.</blockquote>
+            <div class="review-attribution"><strong>Suman K.</strong><a class="review-source" href="https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s118347660946931217358!2s0x395e86e30885ad69:0xf130ddb6cf4a6f5b?ved=1t:31295&amp;ictx=111" target="_blank" rel="noopener noreferrer">Google review <i class="bi bi-arrow-up-right"></i></a></div>
+          </article></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="page-section" id="courses" aria-labelledby="courses-title">
+      <header class="page-banner"><div class="container page-banner-content"><span class="text-warning fw-bold text-uppercase">Our programs</span><h1 class="display-3 fw-bold mt-2" id="courses-title">Find the right course</h1><p class="lead mb-0">Practical skills for jobs, business, and the digital world.</p></div></header>
+      <div class="section-space"><div class="container">
+        <div id="courseListView">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"><div><span class="eyebrow">Course catalogue</span><h2 class="mt-2 mb-0">Explore our subjects</h2></div>
+            <div class="course-filters d-flex flex-wrap" role="group" aria-label="Filter courses">
+              <button class="btn btn-outline-primary active course-filter" type="button" data-filter="all">All</button>
+              <button class="btn btn-outline-primary course-filter" type="button" data-filter="it">Digital & IT</button>
+              <button class="btn btn-outline-primary course-filter" type="button" data-filter="design">Design</button>
+              <button class="btn btn-outline-primary course-filter" type="button" data-filter="english">English</button>
+              <button class="btn btn-outline-primary course-filter" type="button" data-filter="engineering">Engineering</button>
+            </div>
+          </div>
+          <div class="row g-4" id="courseGrid"></div>
+          <div class="text-center mt-5"><a class="btn btn-primary btn-lg rounded-pill px-5" href="#contact" data-page="contact">Ask about a course</a></div>
+        </div>
+        <div class="course-detail-panel" id="courseDetail" hidden>
+          <button class="btn btn-outline-primary rounded-pill px-4 mb-4" id="backToCourses" type="button"><i class="bi bi-arrow-left me-2"></i>Back to courses</button>
+          <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-6"><img class="course-detail-image" id="courseDetailImage" src="" alt=""></div>
+            <div class="col-lg-6">
+              <span class="eyebrow" id="courseDetailCategory"></span>
+              <h2 class="display-6 fw-bold mt-2" id="courseDetailTitle"></h2>
+              <p class="course-duration" id="courseDetailDuration"></p>
+              <p class="lead text-secondary" id="courseDetailDescription"></p>
+              <h3 class="h5 mt-4">What you'll learn</h3>
+              <ul class="course-detail-list" id="courseDetailTopics"></ul>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="page-section" id="about" aria-labelledby="about-title">
+      <header class="page-banner"><div class="container page-banner-content"><span class="text-warning fw-bold text-uppercase">About Software Education</span><h1 class="display-3 fw-bold mt-2" id="about-title">Education that builds careers</h1></div></header>
+      <div class="section-space"><div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6"><span class="eyebrow">Our story</span><h2 class="display-5 fw-bold mt-3">Trusted computer education since 2000.</h2><p class="lead text-secondary mt-4">Software Education is a trusted training institute in Nikol, Ahmedabad, providing practical and job-oriented IT learning for students, beginners, and working professionals.</p><p class="text-secondary">Our faculty focuses on real examples, hands-on practice, certificates, and personal guidance so every student can learn with confidence.</p><a class="btn btn-primary rounded-pill px-4 mt-2" href="#courses" data-page="courses">Browse our courses</a></div>
+          <div class="col-lg-6">
+            <div class="about-gallery carousel slide" id="aboutGallery" role="region" aria-label="Software Education photo gallery" aria-roledescription="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#aboutGallery" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Show institute entrance photo"></button>
+                <button type="button" data-bs-target="#aboutGallery" data-bs-slide-to="1" aria-label="Show classroom photo"></button>
+                <button type="button" data-bs-target="#aboutGallery" data-bs-slide-to="2" aria-label="Show computer lab photo"></button>
+                <button type="button" data-bs-target="#aboutGallery" data-bs-slide-to="3" aria-label="Show award celebration photo"></button>
+                <button type="button" data-bs-target="#aboutGallery" data-bs-slide-to="4" aria-label="Show anniversary photo"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img class="about-gallery-image d-block" src="https://images.jdmagicbox.com/v2/comp/ahmedabad/84/079p759084/catalogue/software-education-nikol-ahmedabad-accounting-training-institutes-2q0v577z2k.jpg" alt="Software Education institute entrance and signage in Nikol, Ahmedabad" loading="lazy">
+                </div>
+                <div class="carousel-item">
+                  <img class="about-gallery-image d-block" src="https://images.jdmagicbox.com/comp/ahmedabad/84/079p759084/catalogue/software-education-nikol-ahmedabad-computer-training-institutes-for-accounting-7ow8qy6ghj.jpg" alt="Students attending a computer class at Software Education" loading="lazy">
+                </div>
+                <div class="carousel-item">
+                  <img class="about-gallery-image d-block" src="https://images.jdmagicbox.com/comp/ahmedabad/84/079p759084/catalogue/software-education-nikol-ahmedabad-computer-training-institutes-for-accounting-87h4vsx5qy.jpg" alt="Students learning on desktop computers in a Software Education computer lab" loading="lazy">
+                </div>
+                <div class="carousel-item">
+                  <img class="about-gallery-image d-block" src="https://softwareeducation.org/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-02-at-9.54.19-PM-1024x770.jpeg" alt="Software Education team presenting an award to a student during the 25th anniversary event" loading="lazy">
+                </div>
+                <div class="carousel-item">
+                  <img class="about-gallery-image d-block" src="https://softwareeducation.org/wp-content/uploads/2025/07/WhatsApp-Image-2025-07-03-at-10.04.33-AM-768x1024.jpeg" alt="25th anniversary decorations at Software Education" loading="lazy">
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#aboutGallery" data-bs-slide="prev" aria-label="Previous photo">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous photo</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#aboutGallery" data-bs-slide="next" aria-label="Next photo">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next photo</span>
+              </button>
+            </div>
+            <p class="text-secondary small mt-3 mb-0">Explore our classrooms, learning spaces, and institute celebrations</p>
+          </div>
+        </div>
+        <div class="row g-4 mt-5">
+          <div class="col-md-6"><details class="value-card"><summary><i class="bi bi-eye fs-3 text-primary"></i><h3 class="h4">Our Vision</h3><i class="bi bi-chevron-down"></i></summary><div class="value-card-detail"><p class="text-secondary">Empower 100,000 students with IT skills and become a trusted name in computer education across Ahmedabad.</p><p class="text-secondary mb-0">We aim to make quality digital learning accessible, help learners adapt to changing technology, and prepare confident professionals who can contribute to their communities and workplaces.</p></div></details></div>
+          <div class="col-md-6"><details class="value-card"><summary><i class="bi bi-bullseye fs-3 text-primary"></i><h3 class="h4">Our Mission</h3><i class="bi bi-chevron-down"></i></summary><div class="value-card-detail"><p class="text-secondary">Provide practical, affordable, job-oriented training that builds real knowledge and career confidence.</p><p class="text-secondary mb-0">We support each learner with hands-on exercises, approachable faculty, clear course pathways, and guidance to apply new skills in jobs, business, and everyday life.</p></div></details></div>
+        </div>
+      </div></div>
+      <div class="section-space soft-section"><div class="container"><div class="text-center"><span class="eyebrow">Strength in numbers</span><h2 class="section-title">Learning at a scale that matters</h2></div><div class="row g-4 text-center">
+        <div class="col-6 col-lg-3"><article class="info-card"><strong class="display-6"><span class="counter" data-count="25" data-final="25+">25+</span></strong><p class="mb-0 mt-2">Years of experience</p></article></div>
+        <div class="col-6 col-lg-3"><article class="info-card"><strong class="display-6"><span class="counter" data-count="20" data-final="20+">20+</span></strong><p class="mb-0 mt-2">Expert faculties</p></article></div>
+        <div class="col-6 col-lg-3"><article class="info-card"><strong class="display-6"><span class="counter" data-count="30" data-final="30+">30+</span></strong><p class="mb-0 mt-2">Courses</p></article></div>
+        <div class="col-6 col-lg-3"><article class="info-card"><strong class="display-6"><span class="counter" data-count="20000" data-final="20K+" data-compact="true">20K+</span></strong><p class="mb-0 mt-2">Students trained</p></article></div>
+      </div></div></div>
+    </section>
+
+    <section class="page-section" id="faculty" aria-labelledby="faculty-title">
+      <header class="page-banner"><div class="container page-banner-content"><span class="text-warning fw-bold text-uppercase">Meet the team</span><h1 class="display-3 fw-bold mt-2" id="faculty-title">Expert faculty, friendly guidance</h1></div></header>
+      <div class="section-space"><div class="container"><div class="text-center"><span class="eyebrow">Our instructors</span><h2 class="section-title">Learn from people who care</h2><p class="text-secondary mx-auto mb-5" style="max-width:650px">Our instructors bring subject expertise and a practical, supportive approach to every class.</p></div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3"><article class="faculty-card"><img class="faculty-image" src="sanjay.jpeg" alt="Programming faculty member Sanjay" loading="lazy"><div class="faculty-copy"><h3 class="h5 mb-1">Programming Faculty</h3><p class="text-primary small fw-bold mb-2">Python · Java · C++</p><p class="text-secondary small mb-0">Coding and project guidance</p></div></article></div>
+          <div class="col-md-6 col-lg-3"><article class="faculty-card"><img class="faculty-image" src="Savrov.jpeg" alt="Accounting faculty member Savrov" loading="lazy"><div class="faculty-copy"><h3 class="h5 mb-1">Accounting Faculty</h3><p class="text-primary small fw-bold mb-2">Tally · GST · Excel</p><p class="text-secondary small mb-0">Accounting and business practice</p></div></article></div>
+          <div class="col-md-6 col-lg-3"><article class="faculty-card"><img class="faculty-image" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=85" alt="Digital skills instructor" loading="lazy"><div class="faculty-copy"><h3 class="h5 mb-1">Digital Skills Faculty</h3><p class="text-primary small fw-bold mb-2">AI · Digital Marketing</p><p class="text-secondary small mb-0">Tools for work and business</p></div></article></div>
+          <div class="col-md-6 col-lg-3"><article class="faculty-card"><img class="faculty-image" src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?auto=format&fit=crop&w=700&q=85" alt="English communication instructor" loading="lazy"><div class="faculty-copy"><h3 class="h5 mb-1">English Faculty</h3><p class="text-primary small fw-bold mb-2">Speaking · Grammar</p><p class="text-secondary small mb-0">Confidence-building communication</p></div></article></div>
+        </div>
+        <div class="text-center mt-5"><a class="btn btn-primary rounded-pill px-4" href="#contact" data-page="contact">Talk to our team</a></div>
+      </div></div>
+    </section>
+
+    <section class="page-section" id="contact" aria-labelledby="contact-title">
+      <header class="page-banner"><div class="container page-banner-content"><span class="text-warning fw-bold text-uppercase">Get in touch</span><h1 class="display-3 fw-bold mt-2" id="contact-title">Let's start your learning journey</h1></div></header>
+      <div class="section-space"><div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-md-4"><article class="info-card"><i class="info-icon bi bi-telephone"></i><h2 class="h5">Call us</h2><a class="text-secondary text-decoration-none" href="tel:+919824615728">+91 98246 15728</a></article></div>
+          <div class="col-md-4"><article class="info-card"><i class="info-icon bi bi-envelope"></i><h2 class="h5">Email us</h2><a class="text-secondary text-decoration-none" href="mailto:info@softwareeducation.org">info@softwareeducation.org</a></article></div>
+          <div class="col-md-4"><a class="info-card d-block text-reset text-decoration-none" href="https://www.google.com/maps/search/?api=1&amp;query=SF-203%2C+Pancham+Mall%2C+Nikol%2C+Ahmedabad%2C+Gujarat+382415" target="_blank" rel="noopener noreferrer"><i class="info-icon bi bi-geo-alt"></i><h2 class="h5">Visit us</h2><p class="text-secondary mb-0">SF-203, Pancham Mall, Nikol, Ahmedabad, Gujarat 382415</p></a></div>
+        </div>
+        <div class="row g-4 g-lg-5 align-items-start">
+          <div class="col-lg-6"><span class="eyebrow">Visit our institute</span><h2 class="display-6 fw-bold mt-3 mb-4">We are happy to assist you.</h2><iframe class="map-frame" title="Software Education location on Google Maps" loading="lazy" src="https://www.google.com/maps?q=Pancham%20Mall%20Nikol%20Ahmedabad&output=embed"></iframe></div>
+          <div class="col-lg-6"><form class="contact-form" id="contactForm">
+            <span class="eyebrow">Course enquiry</span><h2 class="h3 mt-2 mb-4">Tell us what you want to learn</h2>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="name">Full name *</label><input class="form-control" id="name" name="name" type="text" autocomplete="name" required></div>
+              <div class="col-md-6"><label class="form-label" for="phone">Phone number *</label><input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div class="col-md-6"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" autocomplete="email"></div>
+              <div class="col-md-6"><label class="form-label" for="course">Interested course</label><select class="form-select" id="course" name="course"><option value="">Choose a course</option><option>AI for Business &amp; Job</option><option>Graphic Designing (Canva)</option><option>Web Design</option><option>PHP Full Stack Development</option><option>Advanced English</option><option>Basic Spoken English</option><option>Architecture Engineering Drawing</option><option>Exterior Designing</option><option>Interior Designing</option><option>Mechanical Solid Modeling</option><option>Mechanical Engineering Drawing</option><option>Professional 3D Creative Modeling</option></select></div>
+              <div class="col-12"><label class="form-label" for="message">Message</label><textarea class="form-control" id="message" name="message" placeholder="How can we help?"></textarea></div>
+              <div class="col-12"><button class="btn btn-primary rounded-pill px-5 py-3 fw-bold" type="submit">Send Enquiry <i class="bi bi-send ms-1"></i></button><p class="form-text mt-2 mb-0">This opens your email app with your enquiry addressed to our team.</p></div>
+            </div>
+          </form></div>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="py-5"><div class="container"><div class="row g-4 align-items-center">
+    <div class="col-lg-6"><div class="brand-lockup text-white mb-3"><svg class="brand-symbol" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="15" fill="#315eea"/><path d="M10.5 15.5c4.7-2 9.2-1.4 13.5 1.8v16c-4.3-3.2-8.8-3.8-13.5-1.8zm27 0c-4.7-2-9.2-1.4-13.5 1.8v16c4.3-3.2 8.8-3.8 13.5-1.8z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 22h4m-4 5h4m10-5h4m-4 5h4" fill="none" stroke="#b7c8ff" stroke-linecap="round" stroke-width="2"/></svg><span class="brand-name"><strong>Software</strong><small>EDUCATION</small></span></div><p class="mb-0">Practical computer education for a confident future.</p><p class="small mt-2 mb-0">SF-203, Pancham Mall, Nikol, Ahmedabad, Gujarat 382415</p></div>
+    <div class="col-lg-6 text-lg-end"><a class="btn btn-outline-light rounded-circle mx-1" href="https://www.facebook.com/softwaredada" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a class="btn btn-outline-light rounded-circle mx-1" href="https://www.instagram.com/softwareedu/" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a class="btn btn-outline-light rounded-circle mx-1" href="https://www.youtube.com/@Softwareeducation2000" aria-label="YouTube"><i class="bi bi-youtube"></i></a><p class="small mt-3 mb-0">© <span id="year"></span> Software Education. All rights reserved.</p></div>
+  </div></div></footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll to top" aria-hidden="true" tabindex="-1"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    var sections = document.querySelectorAll(".page-section");
+    var menu = document.getElementById("mainMenu");
+    var courseGrid = document.getElementById("courseGrid");
+    var homeCourseGrid = document.getElementById("homeCourseGrid");
+    var courseListView = document.getElementById("courseListView");
+    var courseDetail = document.getElementById("courseDetail");
+    var courses = [
+      {
+        id: "ai-business",
+        title: "AI for Business & Job",
+        category: "AI & Business",
+        filter: "it",
+        duration: "Current batch details on course page",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/06/ChatGPT-Image-Jun-23-2026-03_18_10-PM.png",
+        alt: "AI for Business and Job course image from Software Education",
+        icon: "bi-stars",
+        teaser: "Apply AI tools to everyday work, business, and career tasks.",
+        description: "Learn practical ways to use AI tools to work smarter, save time, and increase productivity in a job or business.",
+        topics: ["Create emails, reports, presentations, and marketing content", "Use AI for Excel, data analysis, and repetitive office tasks", "Explore tools for research, design, content, and productivity"]
+      },
+      {
+        id: "graphic-design",
+        title: "Graphic Designing (Canva)",
+        category: "Graphic Design",
+        filter: "design",
+        duration: "30 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-8.png",
+        alt: "Graphic Designing course image from Software Education",
+        icon: "bi-palette",
+        teaser: "Create social media creatives, posters, and branding designs.",
+        description: "A practical Canva graphic design course covering marketing visuals, branding, photo editing, and portfolio-ready projects.",
+        topics: ["Design posts, ads, posters, flyers, and brochures", "Create logos, business cards, and branding materials", "Build presentations and complete practical design projects"]
+      },
+      {
+        id: "web-design",
+        title: "Web Design",
+        category: "Web Design",
+        filter: "it",
+        duration: "60 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-8.png",
+        alt: "Web Design course image from Software Education",
+        icon: "bi-window",
+        teaser: "Learn HTML, CSS, and JavaScript by building responsive websites.",
+        description: "Start with the fundamentals of web design and progress toward responsive pages and practical website projects.",
+        topics: ["Structure pages with HTML and style them with CSS", "Add interactions with JavaScript", "Build responsive portfolio and business website projects"]
+      },
+      {
+        id: "php-fullstack",
+        title: "PHP Full Stack Development",
+        category: "Programming",
+        filter: "it",
+        duration: "200 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-8.png",
+        alt: "PHP Full Stack Development course image from Software Education",
+        icon: "bi-code-slash",
+        teaser: "A long-form course for learners pursuing full-stack development.",
+        description: "The institute lists this as a 200-hour PHP Full Stack Development course. Contact Software Education for the current syllabus and batch information.",
+        topics: ["Full-stack development concepts", "Guided programming practice", "Course modules and batch details are available from the institute"]
+      },
+      {
+        id: "advanced-english",
+        title: "Advanced English",
+        category: "English",
+        filter: "english",
+        duration: "60 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/Untitled-design-4.png",
+        alt: "Advanced English course image from Software Education",
+        icon: "bi-chat-square-text",
+        teaser: "Build stronger English communication and confidence.",
+        description: "A structured English program for developing communication skills, confidence, and fluency.",
+        topics: ["Speaking and everyday communication", "Grammar and vocabulary development", "Practice for clearer, more confident conversations"]
+      },
+      {
+        id: "basic-spoken-english",
+        title: "Basic Spoken English",
+        category: "English",
+        filter: "english",
+        duration: "60 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education.png",
+        alt: "Basic Spoken English course image from Software Education",
+        icon: "bi-chat-dots",
+        teaser: "Practice daily English speaking, reading, and writing.",
+        description: "A beginner-friendly course for building practical English skills and confidence in everyday situations.",
+        topics: ["Basic vocabulary, grammar, and sentence structure", "Reading, writing, and everyday conversation practice", "Confidence-building activities and interview basics"]
+      },
+      {
+        id: "architecture-drawing",
+        title: "Architecture Engineering Drawing",
+        category: "Architecture",
+        filter: "engineering",
+        duration: "200 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-2.png",
+        alt: "Architecture Engineering Drawing course image from Software Education",
+        icon: "bi-building",
+        teaser: "Explore technical drawing for architectural spaces.",
+        description: "The institute lists this 200-hour architecture engineering drawing course with AutoCAD, interior, and exterior drawing topics.",
+        topics: ["Technical drawing using AutoCAD", "Interior and exterior drawing workflows", "Practice with architectural plans and layouts"]
+      },
+      {
+        id: "exterior-design",
+        title: "Exterior Designing (AutoCAD + Revit)",
+        category: "Architecture",
+        filter: "engineering",
+        duration: "120 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-2.png",
+        alt: "Exterior Designing course image from Software Education",
+        icon: "bi-house",
+        teaser: "Develop exterior design skills with AutoCAD and Revit.",
+        description: "A 120-hour exterior designing course listed by Software Education, focused on AutoCAD and Revit.",
+        topics: ["Exterior design fundamentals", "AutoCAD drafting practice", "Revit-based design workflows"]
+      },
+      {
+        id: "interior-design",
+        title: "Interior Designing (AutoCAD + SketchUp)",
+        category: "Interior Design",
+        filter: "engineering",
+        duration: "120 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-1.png",
+        alt: "Interior Designing course image from Software Education",
+        icon: "bi-house-gear",
+        teaser: "Learn interior design workflows using AutoCAD and SketchUp.",
+        description: "A 120-hour interior designing course listed by Software Education, combining AutoCAD and SketchUp.",
+        topics: ["Interior layout and drawing concepts", "AutoCAD drafting practice", "SketchUp-based visualization workflows"]
+      },
+      {
+        id: "mechanical-solid",
+        title: "Mechanical Solid Modeling",
+        category: "Engineering",
+        filter: "engineering",
+        duration: "60 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-4.png",
+        alt: "Mechanical Solid course image from Software Education",
+        icon: "bi-gear",
+        teaser: "Build foundational mechanical solid design skills.",
+        description: "A 60-hour mechanical solid course listed in the institute's course catalogue. Contact the institute for detailed modules and batch availability.",
+        topics: ["Mechanical solid design fundamentals", "Guided technical practice", "Course details and current batches from the institute"]
+      },
+      {
+        id: "mechanical-drawing",
+        title: "Mechanical Engineering Drawing (AutoCAD + SolidWorks)",
+        category: "Engineering",
+        filter: "engineering",
+        duration: "120 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-4.png",
+        alt: "Mechanical Engineering Drawing course image from Software Education",
+        icon: "bi-rulers",
+        teaser: "Create technical drawings and 3D mechanical designs.",
+        description: "Learn to create technical drawings and mechanical designs with AutoCAD and SolidWorks through practical projects.",
+        topics: ["2D engineering drawing and detailing", "3D part modeling and assemblies", "Industry-oriented design practice"]
+      },
+      {
+        id: "3d-modeling",
+        title: "Professional 3D Creative Modeling (SketchUp)",
+        category: "3D Design",
+        filter: "design",
+        duration: "60 hours",
+        image: "https://softwareeducation.org/wp-content/uploads/2026/04/With-Software-Education-1.png",
+        alt: "Professional 3D Creative Modeling course image from Software Education",
+        icon: "bi-box",
+        teaser: "Explore creative 3D modeling with SketchUp.",
+        description: "A 60-hour creative modeling course listed by Software Education, focused on SketchUp-based 3D design.",
+        topics: ["SketchUp tools and modeling workflow", "Create and refine 3D forms", "Practice project-based visualization"]
+      }
+    ];
+
+    function renderCourseCards(items, container, featured) {
+      container.replaceChildren();
+      items.forEach(function (course) {
+        var column = document.createElement("div");
+        column.className = featured ? "col-md-6 col-lg-3" : "col-md-6 col-lg-4";
+        if (!featured) {
+          column.classList.add("course-item");
+          column.dataset.category = course.filter;
+        }
+
+        var card = document.createElement("article");
+        card.className = "course-card";
+        var openButton = document.createElement("button");
+        openButton.className = "course-open";
+        openButton.type = "button";
+        openButton.dataset.courseId = course.id;
+        openButton.setAttribute("aria-label", "View details for " + course.title);
+
+        var photoWrap = document.createElement("div");
+        photoWrap.className = "course-photo-wrap";
+        var image = document.createElement("img");
+        image.className = "course-photo";
+        image.src = course.image;
+        image.alt = course.alt;
+        image.loading = "lazy";
+        photoWrap.appendChild(image);
+
+        var body = document.createElement("div");
+        body.className = "course-card-body";
+        var icon = document.createElement("span");
+        icon.className = "course-icon";
+        var iconGlyph = document.createElement("i");
+        iconGlyph.className = "bi " + course.icon;
+        iconGlyph.setAttribute("aria-hidden", "true");
+        icon.appendChild(iconGlyph);
+        var category = document.createElement("span");
+        category.className = "badge mt-3";
+        category.textContent = course.category;
+        var title = document.createElement("h3");
+        title.className = "h5 mt-3";
+        title.textContent = course.title;
+        var duration = document.createElement("p");
+        duration.className = "course-duration mb-2";
+        duration.textContent = course.duration;
+        var teaser = document.createElement("p");
+        teaser.className = "text-secondary small mb-3";
+        teaser.textContent = course.teaser;
+        var action = document.createElement("span");
+        action.className = "fw-bold text-primary";
+        action.textContent = "View course details ";
+        var arrow = document.createElement("i");
+        arrow.className = "bi bi-arrow-right";
+        arrow.setAttribute("aria-hidden", "true");
+        action.appendChild(arrow);
+
+        body.append(icon, category, title, duration, teaser, action);
+        openButton.append(photoWrap, body);
+        card.appendChild(openButton);
+        column.appendChild(card);
+        container.appendChild(column);
+      });
+    }
+
+    function openCourseDetails(courseId) {
+      var course = courses.find(function (item) {
+        return item.id === courseId;
+      });
+      if (!course) {
+        return;
+      }
+
+      document.getElementById("courseDetailImage").src = course.image;
+      document.getElementById("courseDetailImage").alt = course.alt;
+      document.getElementById("courseDetailCategory").textContent = course.category;
+      document.getElementById("courseDetailTitle").textContent = course.title;
+      document.getElementById("courseDetailDuration").textContent = course.duration;
+      document.getElementById("courseDetailDescription").textContent = course.description;
+      var topics = document.getElementById("courseDetailTopics");
+      topics.replaceChildren();
+      course.topics.forEach(function (topic) {
+        var listItem = document.createElement("li");
+        listItem.textContent = topic;
+        topics.appendChild(listItem);
+      });
+
+      courseListView.hidden = true;
+      courseDetail.hidden = false;
+      document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function showCourseList() {
+      courseDetail.hidden = true;
+      courseListView.hidden = false;
+      document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
+    }
+
+    renderCourseCards(courses, courseGrid, false);
+    renderCourseCards(courses.slice(0, 4), homeCourseGrid, true);
+
+    var valueCards = document.querySelectorAll("#about .value-card");
+    if ("IntersectionObserver" in window) {
+      var valueCardObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.open = true;
+            valueCardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      valueCards.forEach(function (card) {
+        valueCardObserver.observe(card);
+      });
+    }
+
+    function showPage(pageId, updateHistory) {
+      var target = document.getElementById(pageId);
+      if (!target || !target.classList.contains("page-section")) {
+        target = document.getElementById("home");
+        pageId = "home";
+      }
+
+      if (pageId !== "courses") {
+        courseDetail.hidden = true;
+        courseListView.hidden = false;
+      }
+
+      sections.forEach(function (section) {
+        section.classList.toggle("active", section === target);
+      });
+      document.querySelectorAll(".navbar .nav-link").forEach(function (link) {
+        link.classList.toggle("active", link.dataset.page === pageId);
+      });
+      document.title = (pageId === "home" ? "Home" : target.querySelector("h1").textContent) + " | Software Education";
+
+      if (updateHistory && location.hash !== "#" + pageId) {
+        history.pushState({ page: pageId }, "", "#" + pageId);
+      }
+      if (menu.classList.contains("show")) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-page]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showPage(link.dataset.page, true);
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      var courseButton = event.target.closest("[data-course-id]");
+      if (!courseButton) {
+        return;
+      }
+      if (!document.getElementById("courses").classList.contains("active")) {
+        showPage("courses", true);
+      }
+      openCourseDetails(courseButton.dataset.courseId);
+    });
+
+    document.getElementById("backToCourses").addEventListener("click", showCourseList);
+
+    document.querySelectorAll(".course-filter").forEach(function (button) {
+      button.addEventListener("click", function () {
+        document.querySelectorAll(".course-filter").forEach(function (filterButton) {
+          filterButton.classList.toggle("active", filterButton === button);
+        });
+        var filteredCourses = button.dataset.filter === "all" ? courses : courses.filter(function (course) {
+          return course.filter === button.dataset.filter;
+        });
+        renderCourseCards(filteredCourses, courseGrid, false);
+      });
+    });
+
+    var counters = document.querySelectorAll(".counter");
+    function setCounterFinal(counter) {
+      counter.textContent = counter.dataset.final;
+    }
+
+    counters.forEach(function (counter) {
+      counter.textContent = "0";
+    });
+
+    var counterFrames = new WeakMap();
+    function stopCounterAnimation(counter) {
+      if (counterFrames.has(counter)) {
+        window.cancelAnimationFrame(counterFrames.get(counter));
+        counterFrames.delete(counter);
+      }
+      counter.textContent = "0";
+    }
+
+    function animateCounter(counter) {
+      stopCounterAnimation(counter);
+      var target = Number(counter.dataset.count);
+      var compact = counter.dataset.compact === "true";
+      var grouped = counter.dataset.final.indexOf(",") !== -1;
+      var suffix = compact ? "" : counter.dataset.final.replace(/[0-9,]/g, "");
+      var startedAt = null;
+      counter.textContent = "0";
+
+      function frame(timestamp) {
+        if (startedAt === null) {
+          startedAt = timestamp;
+        }
+        var progress = Math.min((timestamp - startedAt) / 1400, 1);
+        var easedProgress = 1 - Math.pow(1 - progress, 3);
+        var value = Math.round(target * easedProgress);
+        var formattedValue = grouped ? value.toLocaleString("en-US") : value;
+        counter.textContent = compact && value >= 1000 ? Math.floor(value / 1000) + "K+" : formattedValue + suffix;
+        if (progress < 1) {
+          counterFrames.set(counter, window.requestAnimationFrame(frame));
+        } else {
+          counterFrames.delete(counter);
+          setCounterFinal(counter);
+        }
+      }
+
+      counterFrames.set(counter, window.requestAnimationFrame(frame));
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      counters.forEach(setCounterFinal);
+    } else if ("IntersectionObserver" in window) {
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+          } else {
+            stopCounterAnimation(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      counters.forEach(function (counter) {
+        counterObserver.observe(counter);
+      });
+    } else {
+      counters.forEach(setCounterFinal);
+    }
+
+    var backToTop = document.getElementById("backToTop");
+    function updateBackToTop() {
+      var isVisible = window.scrollY > 400;
+      backToTop.classList.toggle("visible", isVisible);
+      backToTop.setAttribute("aria-hidden", String(!isVisible));
+      backToTop.tabIndex = isVisible ? 0 : -1;
+    }
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var form = event.currentTarget;
+      if (!form.reportValidity()) {
+        return;
+      }
+      var fields = new FormData(form);
+      var subject = encodeURIComponent("Course enquiry from " + fields.get("name"));
+      var body = encodeURIComponent(
+        "Name: " + fields.get("name") + "\n" +
+        "Phone: " + fields.get("phone") + "\n" +
+        "Email: " + (fields.get("email") || "Not provided") + "\n" +
+        "Course: " + (fields.get("course") || "Not selected") + "\n\n" +
+        (fields.get("message") || "")
+      );
+      window.location.href = "mailto:info@softwareeducation.org?subject=" + subject + "&body=" + body;
+    });
+
+    window.addEventListener("popstate", function () {
+      showPage(location.hash.slice(1) || "home", false);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    showPage(location.hash.slice(1) || "home", false);
+  </script>
+</body>
+</html>
